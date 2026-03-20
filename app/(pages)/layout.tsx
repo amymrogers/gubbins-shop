@@ -3,6 +3,7 @@ import "@/styles/globals.css";
 import { CartProvider } from "@/components/Cart/CartProvider";
 import { CartDrawer } from "@/components/Cart/CartDrawer";
 import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Gubbins",
@@ -19,9 +20,10 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <CartProvider>
           <Header />
-          <main className="p-8">
+          <main className="flex-1 p-8">
             {children}
           </main>
+          <Footer/>
           <CartDrawer />
         </CartProvider>
       </body>

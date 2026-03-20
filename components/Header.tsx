@@ -11,7 +11,7 @@ export function Header() {
 
   return (
     <header className="flex justify-between items-center p-8 pb-0">
-      {pathname !== "/" ? (
+      {pathname.includes("/product/") ? (
         <Link href="/" className="text-sm text-fg-muted hover:text-fg transition-all duration-200 ease-in-out">← Go back</Link>
       ) : (
         <div />

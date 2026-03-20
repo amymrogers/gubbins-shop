@@ -39,7 +39,7 @@ export function ProductTable({ products }: { products: ProductWithPrice[] }) {
       {filtered.length === 0 ? (
         <p className="text-fg-muted">Nothing found :(</p>
       ) : (
-        <div className="flex flex-col sm:grid sm:grid-cols-2 gap-8">
+        <div className="flex flex-col sm:grid sm:grid-cols-2 xl:grid-cols-3 gap-8">
           {filtered.map((product) => (
             <ProductCard
               key={product.id}
