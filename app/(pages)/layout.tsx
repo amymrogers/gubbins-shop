@@ -1,17 +1,8 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "@/styles/globals.css";
-import { CartProvider } from "@/components/CartProvider";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+import { CartProvider } from "@/components/Cart/CartProvider";
+import { CartDrawer } from "@/components/Cart/CartDrawer";
+import { Header } from "@/components/Header";
 
 export const metadata: Metadata = {
   title: "Gubbins",
@@ -24,12 +15,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col bg-bg">
-        <CartProvider>{children}</CartProvider>
+    <html lang="en" className={`h-full antialiased`}>
+      <body className="min-h-full flex flex-col">
+        <CartProvider>
+          <Header />
+          <main className="p-8">
+            {children}
+          </main>
+          <CartDrawer />
+        </CartProvider>
       </body>
     </html>
   );

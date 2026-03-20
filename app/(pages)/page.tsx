@@ -1,27 +1,15 @@
-import { Cart } from "@/components/Cart"
-import { ProductCard } from "@/components/ProductCard"
+import { ProductTable } from "@/components/Products/ProductTable"
 import { getProducts } from "@/lib/stripe"
+import Link from "next/link"
 
 export default async function Page() {
   const products = await getProducts()
 
   return (
-    <main>
-      {products.map((product) => (
-        <ProductCard
-          key={product.id}
-          id={product.id}
-          name={product.name}
-          image={product.images[0]}
-          priceId={typeof product.default_price === "object" ? product.default_price.id : ""}
-          priceAmount={typeof product.default_price === "object" ? product.default_price.unit_amount ?? 0 : 0}
-          // this is a number i will set in the backend
-          stock={product.metadata.stock as unknown as number}
-        />
-      ))}
-
-      <Cart/>
-
-    </main>
+    <>
+      {/*<h1 className="text-4xl mb-2">Shop of Gubbins</h1>*/}
+      <p className="text-fg mb-8">A collection of things handmade by <Link className="underline text-link-primary hover:text-link-primary-hover" href="https://amyrogers.design">Amy Rogers</Link>. Have a look, and if you really like something you can buy it and keep it forever.</p>
+      <ProductTable products={products}/>
+    </>
   )
 }

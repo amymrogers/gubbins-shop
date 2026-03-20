@@ -2,17 +2,17 @@
 
 :root {
     /* scaling */
-    --step--2: clamp(0.6331rem, 0.7158rem + -0.1066vw, 0.6944rem);
-    --step--1: clamp(0.8333rem, 0.8296rem + 0.0185vw, 0.844rem);
+    --step--2: clamp(0.6944rem, 0.6856rem + 0.0444vw, 0.72rem);
+    --step--1: clamp(0.8333rem, 0.8101rem + 0.1159vw, 0.9rem);
     --step-0: clamp(1rem, 0.9565rem + 0.2174vw, 1.125rem);
-    --step-1: clamp(1.2rem, 1.0958rem + 0.5211vw, 1.4996rem);
-    --step-2: clamp(1.44rem, 1.2456rem + 0.9722vw, 1.7rem);
-    --step-3: clamp(1.728rem, 1.4022rem + 1.629vw, 2.3rem);
-    --step-4: clamp(2.0736rem, 1.5594rem + 2.5711vw, 3.552rem);
-    --step-5: clamp(2.4883rem, 1.7069rem + 3.907vw, 4.7348rem);
+    --step-1: clamp(1.2rem, 1.1283rem + 0.3587vw, 1.4063rem);
+    --step-2: clamp(1.44rem, 1.3295rem + 0.5527vw, 1.7578rem);
+    --step-3: clamp(1.728rem, 1.5648rem + 0.8161vw, 2.1973rem);
+    --step-4: clamp(2.0736rem, 1.8395rem + 1.1704vw, 2.7466rem);
+    --step-5: clamp(2.4883rem, 2.1597rem + 1.6433vw, 3.4332rem);
 
     /* primary */
-    --color-primary-value: oklch(0.7 0.12 46);
+    --color-primary-value:oklch(0.3765 0.0439 156.71);
     --color-primary-light-value: oklch(
         from var(--color-primary-value) 0.9 calc(c * 0.95) h
     );
@@ -26,7 +26,7 @@
     );
     --color-surface-value: oklch(
         from var(--color-primary-value) clamp(0.94, calc(l * 0.995), 0.97)
-            clamp(0, calc(c * 1.5), 0.1) h / 40%
+            clamp(0, calc(c * 0.5), 0.1) h / 40%
     );
     --color-surface-raised-value: white;
 
@@ -54,11 +54,11 @@
     /* primary CTA */
     --color-cta-primary-value: oklch(
         from var(--color-primary-value) clamp(0.25, calc(l * 0.85), 0.5)
-            clamp(0, calc(c * 1.05), 0.175) h
+            clamp(0, calc(c * 0.5), 0.175) h
     );
     --color-on-cta-primary-value: white;
     --color-cta-primary-hover-value: oklch(
-        from var(--color-cta-primary-value) calc(l - 0.05) c h
+        from var(--color-cta-primary-value) calc(l + 0.1) calc(c + 0.01) h
     );
     --color-cta-primary-muted-value: oklch(
         from var(--color-cta-primary-value) calc(l + 0.7) calc(c * 0.95)
@@ -81,7 +81,7 @@
 
     /* text links */
     --color-link-primary-value: oklch(
-        from var(--color-primary-value) 0.6 calc(c * 1.2) calc(h - 10)
+        from var(--color-primary-value) 0.5 calc(c * 2) calc(h + 10)
     );
 
     --color-link-primary-decoration-value: oklch(

@@ -8,11 +8,12 @@ export async function getProducts() {
     expand: ["data.default_price"],
   })
 
-  // only return products with a price
-  return products.data.filter(
+  const filtered = products.data.filter(
     (product): product is Stripe.Product & { default_price: Stripe.Price } =>
       typeof product.default_price === "object" && product.default_price !== null
   )
+
+  return JSON.parse(JSON.stringify(filtered))
 }
 
 export async function getProduct(id: string) {
@@ -24,6 +25,5 @@ export async function getProduct(id: string) {
     throw new Error("Product has no price");
   }
 
-  // only return if the product has a price set
-  return product as Stripe.Product & { default_price: Stripe.Price };
+  return JSON.parse(JSON.stringify(product))
 }
