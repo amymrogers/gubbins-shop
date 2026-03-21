@@ -1,5 +1,6 @@
 import Stripe from "stripe"
 import { NextRequest, NextResponse } from "next/server"
+import { supabase } from "@/lib/supabase"
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!)
 
@@ -27,12 +28,20 @@ export async function POST(req: NextRequest) {
 
     for (const item of lineItems.data) {
       const product = item.price?.product as Stripe.Product
-      const currentStock = parseInt(product.metadata.stock ?? "0", 10)
       const quantity = item.quantity ?? 1
 
-      await stripe.products.update(product.id, {
-        metadata: { stock: String(Math.max(0, currentStock - quantity)) },
-      })
+      const { data: current } = await supabase
+        .from("products")
+        .select("stock")
+        .eq("stripe_product_id", product.id)
+        .single()
+
+      if (current) {
+        await supabase
+          .from("products")
+          .update({ stock: Math.max(0, current.stock - quantity) })
+          .eq("stripe_product_id", product.id)
+      }
     }
   }
 

@@ -6,20 +6,13 @@ import {
   useSyncExternalStore,
   ReactNode,
   useState,
+  useEffect,
 } from "react";
-import { cartStore } from "@/lib/cartstore";
-
-export type CartItem = {
-  priceId: string;
-  name: string;
-  image: string;
-  price: number;
-  quantity: number;
-}
+import { CartItem, cartStore } from "@/lib/cartstore";
 
 type CartContext = {
   items: CartItem[];
-  addItem: (priceId: string, name: string, image: string, price: number) => void;
+  addItem: (priceId: string, name: string, image: string, price: number, stock: number) => void;
   removeItem: (priceId: string) => void;
   checkout: () => Promise<void>;
   isOpen: boolean;
@@ -46,6 +39,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
     cartStore.getSnapshot,
     cartStore.getServerSnapshot,
   );
+
+  // stop scroll if the cart drawer is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+  }, [isOpen]);
 
   async function checkout() {
     const res = await fetch("/api/checkout", {

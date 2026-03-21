@@ -1,16 +1,25 @@
 "use client";
 
 import { twMerge } from "tailwind-merge";
-import { CartItem, useCart } from "./CartProvider";
+import { useCart } from "./CartProvider";
 import Image from "next/image";
+import { CartItem } from "@/lib/cartstore";
 
 export function CartDrawerItem(item: CartItem) {
   const { addItem, removeItem } = useCart();
 
+  const total = item.price * item.quantity
+  const pounds = Math.floor((total ?? 0) / 100);
+  const pence = ((total ?? 0) % 100)
+    .toString()
+    .padStart(2, "0");
+
+  const maxReached = item.quantity >= item.stock;
+
   return (
-    <div className="flex justify-start items-center gap-4 rounded-xl p-4 border border-border">
+    <div className="flex justify-start items-center gap-4 rounded-xl p-3 border border-border">
       {/* image */}
-      <div className="overflow-hidden rounded-xl w-24 h-24 shrink-0">
+      <div className="overflow-hidden rounded-lg w-24 h-24 shrink-0">
         <Image
           src={item.image}
           className="w-full h-full object-cover"
@@ -22,12 +31,24 @@ export function CartDrawerItem(item: CartItem) {
       </div>
       {/* details */}
       <div className="flex-1">
-        <p className="text-lg">{item.name}</p>
-        <p className="font-bold text-xl tracking-tight">{`£${((item.price * item.quantity) / 100).toFixed(2)}`}</p>
+        <p className="text-sm text-fg-muted">{item.name}</p>
+        <p className="font-medium text-fg">
+          £{pounds}
+          <span className="text-sm">.{pence}</span>
+        </p>
       </div>
       {/* actions */}
       <div className="h-full flex flex-col items-center justify-between">
-        <button className="h-8 w-8 rounded-full hover:bg-surface cursor-pointer transition-all duration-200 ease-in-out" onClick={() => addItem(item.priceId, item.name, item.image, item.price)}>+</button>
+        <button
+          className={twMerge(
+            "h-8 w-8 rounded-full transition-all duration-200 ease-in-out",
+            maxReached ? "opacity-30" : "hover:bg-surface cursor-pointer"
+          )}
+          onClick={() => addItem(item.priceId, item.name, item.image, item.price, item.stock)}
+          disabled={maxReached}
+        >
+          +
+        </button>
         <p className="text-lg">{item.quantity}</p>
         <button className="h-8 w-8 rounded-full hover:bg-surface cursor-pointer transition-all duration-200 ease-in-out" onClick={() => removeItem(item.priceId)}>-</button>
       </div>
@@ -53,7 +74,7 @@ export function CartDrawer() {
       )}
       <div
         className={twMerge(
-          "fixed top-0 right-0 h-full w-full max-w-125 bg-surface-raised shadow-xl z-50 p-6 flex flex-col transition-transform duration-300",
+          "fixed top-0 right-0 h-full w-full max-w-125 bg-surface-raised shadow-xl z-50 p-6 flex flex-col overflow-hidden",
           isOpen ? "translate-x-0" : "translate-x-full",
         )}
       >
@@ -66,7 +87,7 @@ export function CartDrawer() {
           <p className="text-fg-muted">Your basket is empty.</p>
         ) : (
           <>
-            <ul className="flex flex-col gap-2 flex-1 overflow-y-auto">
+            <ul className="flex flex-col gap-2 flex-1 min-h-0 overflow-y-auto">
               {items.map((item) => (
                 <li key={item.priceId}>
                   <CartDrawerItem {...item} />
@@ -74,7 +95,7 @@ export function CartDrawer() {
               ))}
             </ul>
             <div className="mt-4 flex justify-between items-center">
-              <span className="font-bold">
+              <span className="text-xl font-medium">
                 Total: £{(total / 100).toFixed(2)}
               </span>
               <button

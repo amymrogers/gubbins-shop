@@ -1,5 +1,3 @@
-import Link from "next/link";
-
 export default async function Page() {
   return (
     <div className="flex flex-col gap-3 pb-16">
@@ -19,20 +17,22 @@ export default async function Page() {
 
       <h2 className="mt-6">Delivery</h2>
       <p>I typically post items out within 72 hours of payment.</p>
-      <p className="">
+      <p>
         All order are shipped from the United Kingdom. Delivery times depend on
         where your goodies are sent:
-        <ul className="list-disc pl-5 my-2">
-          <li>
-            United Kingdom: <b>2-4 days</b>
-          </li>
-          <li>
-            In the EU: <b>3-5 days</b>
-          </li>
-          <li>
-            Everywhere else: <b>5-12 days</b>
-          </li>
-        </ul>
+      </p>
+      <ul className="list-disc pl-5 my-2 text-lg">
+        <li>
+          United Kingdom: <b>2-4 days</b>
+        </li>
+        <li>
+          In the EU: <b>3-5 days</b>
+        </li>
+        <li>
+          Everywhere else: <b>5-12 days</b>
+        </li>
+      </ul>
+      <p>
         If you need something quickly please make sure you order in good time,
         or send me a nudge!
       </p>

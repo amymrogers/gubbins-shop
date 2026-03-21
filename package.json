@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@fontsource-variable/alan-sans": "^5.2.2",
     "@fontsource-variable/alegreya": "^5.2.8",
     "@fontsource-variable/parastoo": "^5.2.3",
     "@fontsource-variable/red-hat-mono": "^5.2.8",
