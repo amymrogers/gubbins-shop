@@ -40,8 +40,15 @@ export default async function Page() {
       <h2 className="mt-6">Returns</h2>
       <p>
         All sales are final. Goods damaged during transit will not be refunded
-        or replaced. Although I will share the tracking code that I get, if your
-        order gets lost in the post there is nothing I can do about it.
+        or replaced. Although I will share any tracking code that I get, if your
+        order gets lost in the post there is nothing I can really do about it.
+      </p>
+
+      <h2 className="mt-6">Custom orders</h2>
+      <p>
+        Depending on my time and your budget I can make customised versions of
+        anything you see on here. Send me an email at hello@gubbins.studio and
+        we can talk.
       </p>
     </div>
   );

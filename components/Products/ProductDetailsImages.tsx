@@ -20,17 +20,32 @@ export function ProductDetailsImages({
 
   return (
     <div className="relative flex-1">
-      <div className="flex flex-col md:flex-row gap-5">
+      <div className="flex flex-col gap-5">
+        {/* main image */}
+        <div className="overflow-hidden rounded-2xl aspect-video md:aspect-8/6 bg-surface flex-1 outline outline-border-dark">
+          <Image
+            src={allImages[activeIndex]}
+            className={twMerge(
+              "w-full h-full object-cover",
+              isOutOfStock && "saturate-40 opacity-30",
+            )}
+            loading="eager"
+            alt={name}
+            width={800}
+            height={600}
+          />
+        </div>
+
         {/* thumbnails */}
         {allImages.length > 1 && (
-          <div className="flex md:flex-col gap-3 m-auto md:m-0">
+          <div className="flex gap-3 m-auto md:m-0">
             {allImages.map((image, i) => (
               <button
                 key={i}
                 onClick={() => setActiveIndex(i)}
                 className={twMerge(
-                  "overflow-hidden rounded-lg aspect-square w-16 md:w-24 bg-surface cursor-pointer ring-3 ring-transparent transition-all duration-200",
-                  activeIndex === i && "ring-primary-light",
+                  "overflow-hidden rounded-lg aspect-square w-16 md:w-24 bg-surface cursor-pointer ring-3 ring-transparent transition-all duration-200 outline outline-border-dark",
+                  activeIndex === i && "ring-primary",
                 )}
               >
                 <Image
@@ -45,21 +60,6 @@ export function ProductDetailsImages({
             ))}
           </div>
         )}
-
-        {/* main image */}
-        <div className="order-first md:order-last overflow-hidden rounded-2xl aspect-video md:aspect-9/6 bg-surface flex-1">
-          <Image
-            src={allImages[activeIndex]}
-            className={twMerge(
-              "w-full h-full object-cover",
-              isOutOfStock && "saturate-40 opacity-30",
-            )}
-            loading="eager"
-            alt={name}
-            width={800}
-            height={600}
-          />
-        </div>
       </div>
 
       {isOutOfStock && (

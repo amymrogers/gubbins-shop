@@ -26,7 +26,8 @@ export function ProductCard({ product, stock }: { product: ProductWithPrice, sto
     >
       {/* image and quick-add button */}
       <div className="relative w-full">
-        <div className="overflow-hidden aspect-8/6 bg-surface rounded-lg">
+        <div className={twMerge("overflow-hidden aspect-8/6 bg-surface rounded-lg border",
+          isOutOfStock ? "border-border-dark/60" : "border-border-dark")}>
           <Image
             src={product.images[0]}
             className={twMerge(
@@ -46,10 +47,10 @@ export function ProductCard({ product, stock }: { product: ProductWithPrice, sto
         ) : (
           <button
             className={twMerge(
-              "absolute bottom-3 right-3 rounded-full w-12 h-12 hover:scale-105 opacity-0 group-hover:opacity-100 translate-x-1 group-hover:translate-x-0 transition-all duration-200 ease-in-out",
+              "absolute bottom-3 right-3 rounded-full w-12 h-12 opacity-0 translate-x-1 group-hover:translate-x-0 transition-all duration-200 ease-in-out",
               maxReached
-                ? "bg-cta-secondary"
-                : "cursor-pointer text-fg bg-white",
+                ? "cursor-not-allowed bg-cta-disabled group-hover:opacity-50"
+                : "cursor-pointer text-fg group-hover:opacity-100 bg-white hover:scale-105 hover:bg-cta-secondary",
             )}
             onClick={(e) => {
               e.preventDefault();

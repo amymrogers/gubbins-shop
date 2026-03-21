@@ -37,6 +37,7 @@
     --color-bg-primary-value: oklch(
         from var(--color-primary-value) 0.66 0.04 calc(h)
     );
+    --color-bg-modal-value: oklch(from var(--color-primary-value) 0.1 calc(c + 0.02) h / 60%);
 
     /* fg */
     --color-fg-value: oklch(
@@ -58,13 +59,18 @@
         from var(--color-primary-value) clamp(0.4, calc(l * 0.8), 0.6)
             clamp(0, calc(c * 0.8), 0.15) calc(h + 5) / 5%
     );
+    --color-border-dark-value: oklch(
+        from var(--color-primary-value) 0.5 calc(c * 0.4) h
+    );
 
     /* primary CTA */
     --color-cta-primary-value: oklch(
-        from var(--color-primary-value) calc(l - 0.15) c h);
+        from var(--color-primary-value) calc(l - 0.15) c h
+    );
     --color-on-cta-primary-value: white;
     --color-cta-primary-hover-value: oklch(
-        from var(--color-cta-primary-value) calc(l - 0.1) calc(c + 0.01) calc(h + 10)
+        from var(--color-cta-primary-value) calc(l - 0.1) calc(c + 0.01)
+            calc(h + 10)
     );
     --color-cta-primary-muted-value: oklch(
         from var(--color-cta-primary-value) calc(l + 0.7) calc(c * 0.95)

@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCart } from "./Cart/CartProvider";
-import { twMerge } from "tailwind-merge";
 import Image from "next/image";
+
+const footerLinkStyle =
+  "text-sm tracking-tight text-link-primary hover:text-link-primary-hover hover:underline decoration-link-primary-decoration transition-all duration-250";
 
 export function Header() {
   const { items, toggleCart } = useCart();
@@ -21,26 +23,43 @@ export function Header() {
           ← Go back
         </Link>
       ) : (
-        <div />
+        <div/>
       )}
-      <button
-        onClick={toggleCart}
-        className="relative rounded-full w-12 h-12 transition-all duration-200 ease-in-out cursor-pointer text-fg hover:bg-white"
-      >
-        <Image
-          className="m-auto"
-          src={"/icons/cart.svg"}
-          loading="eager"
-          alt={"Basket"}
-          width={20}
-          height={20}
-        />
-        {itemCount > 0 && (
-          <div className="absolute -top-1 -right-1 rounded-full w-5 h-5 flex bg-cta-primary text-on-cta-primary">
-            <span className="m-auto text-xs">{itemCount}</span>
-          </div>
-        )}
-      </button>
+
+      {/* right */}
+      <div className="flex items-center justify-end gap-3">
+        <Link className={footerLinkStyle} href="/">
+          Shop
+        </Link>
+        <Link className={footerLinkStyle} href="/notion">
+          Notion
+        </Link>
+        <Link className={footerLinkStyle} href="/policy">
+          Policy
+        </Link>
+        <Link className={footerLinkStyle} href="/about">
+          About
+        </Link>
+
+        <button
+          onClick={toggleCart}
+          className="relative rounded-full w-12 h-12 transition-all duration-200 ease-in-out cursor-pointer text-fg hover:bg-cta-secondary"
+        >
+          <Image
+            className="m-auto"
+            src={"/icons/cart.svg"}
+            loading="eager"
+            alt={"Basket"}
+            width={20}
+            height={20}
+          />
+          {itemCount > 0 && (
+            <div className="absolute -top-1 -right-1 rounded-full w-5 h-5 flex bg-cta-primary text-on-cta-primary">
+              <span className="m-auto text-xs">{itemCount}</span>
+            </div>
+          )}
+        </button>
+      </div>
     </header>
   );
 }
