@@ -8,19 +8,11 @@ import {
   useState,
   useEffect,
 } from "react";
-import { cartStore } from "@/lib/cartstore";
-
-export type CartItem = {
-  priceId: string;
-  name: string;
-  image: string;
-  price: number;
-  quantity: number;
-}
+import { CartItem, cartStore } from "@/lib/cartstore";
 
 type CartContext = {
   items: CartItem[];
-  addItem: (priceId: string, name: string, image: string, price: number) => void;
+  addItem: (priceId: string, name: string, image: string, price: number, stock: number) => void;
   removeItem: (priceId: string) => void;
   checkout: () => Promise<void>;
   isOpen: boolean;

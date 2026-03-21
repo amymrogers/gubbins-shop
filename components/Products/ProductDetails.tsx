@@ -20,8 +20,6 @@ export function ProductDetails({ product, images}: { product: ProductWithPrice, 
     .toString()
     .padStart(2, "0");
 
-  console.log("images: ", images)
-
   return (
     <div className="flex gap-12">
       {/* image */}
@@ -68,6 +66,7 @@ export function ProductDetails({ product, images}: { product: ProductWithPrice, 
                 product.name,
                 product.images[0],
                 product.default_price.unit_amount ?? 0,
+                stock
               );
               openCart();
             }}

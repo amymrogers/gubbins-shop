@@ -61,6 +61,7 @@ export function ProductCard({ product }: { product: ProductWithPrice }) {
                 product.name,
                 product.images[0],
                 product.default_price.unit_amount ?? 0,
+                stock,
               );
               openCart();
             }}

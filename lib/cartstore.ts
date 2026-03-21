@@ -1,8 +1,9 @@
-type CartItem = {
+export type CartItem = {
   priceId: string
   name: string
   image: string
   quantity: number
+  stock: number
   price: number
 }
 
@@ -36,14 +37,13 @@ export const cartStore = {
   },
   getSnapshot: getItems,
   getServerSnapshot: () => EMPTY_CART,
-  addItem(priceId: string, name: string, image: string, price: number) {
+  addItem(priceId: string, name: string, image: string, price: number, stock: number) {
     const items = getItems()
-    console.log("found items: ", items)
     const existing = items.find((i) => i.priceId === priceId)
     if (existing) {
       setItems(items.map((i) => i.priceId === priceId ? { ...i, quantity: i.quantity + 1 } : i))
     } else {
-      setItems([...items, { priceId, name, image, price, quantity: 1 }]);
+      setItems([...items, { priceId, name, image, price, stock, quantity: 1 }]);
     }
   },
   removeItem(priceId: string) {

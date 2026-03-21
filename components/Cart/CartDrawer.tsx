@@ -1,8 +1,9 @@
 "use client";
 
 import { twMerge } from "tailwind-merge";
-import { CartItem, useCart } from "./CartProvider";
+import { useCart } from "./CartProvider";
 import Image from "next/image";
+import { CartItem } from "@/lib/cartstore";
 
 export function CartDrawerItem(item: CartItem) {
   const { addItem, removeItem } = useCart();
@@ -12,6 +13,8 @@ export function CartDrawerItem(item: CartItem) {
   const pence = ((total ?? 0) % 100)
     .toString()
     .padStart(2, "0");
+
+  const maxReached = item.quantity >= item.stock;
 
   return (
     <div className="flex justify-start items-center gap-4 rounded-xl p-3 border border-border">
@@ -36,7 +39,16 @@ export function CartDrawerItem(item: CartItem) {
       </div>
       {/* actions */}
       <div className="h-full flex flex-col items-center justify-between">
-        <button className="h-8 w-8 rounded-full hover:bg-surface cursor-pointer transition-all duration-200 ease-in-out" onClick={() => addItem(item.priceId, item.name, item.image, item.price)}>+</button>
+        <button
+          className={twMerge(
+            "h-8 w-8 rounded-full transition-all duration-200 ease-in-out",
+            maxReached ? "opacity-30" : "hover:bg-surface cursor-pointer"
+          )}
+          onClick={() => addItem(item.priceId, item.name, item.image, item.price, item.stock)}
+          disabled={maxReached}
+        >
+          +
+        </button>
         <p className="text-lg">{item.quantity}</p>
         <button className="h-8 w-8 rounded-full hover:bg-surface cursor-pointer transition-all duration-200 ease-in-out" onClick={() => removeItem(item.priceId)}>-</button>
       </div>
