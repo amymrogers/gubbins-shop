@@ -62,7 +62,7 @@ export function CartDrawer() {
       )}
       <div
         className={twMerge(
-          "fixed top-0 right-0 h-full w-full max-w-125 bg-surface-raised shadow-xl z-50 p-6 flex flex-col transition-transform duration-300",
+          "fixed top-0 right-0 h-full w-full max-w-125 bg-surface-raised shadow-xl z-50 p-6 flex flex-col overflow-hidden",
           isOpen ? "translate-x-0" : "translate-x-full",
         )}
       >
@@ -75,7 +75,7 @@ export function CartDrawer() {
           <p className="text-fg-muted">Your basket is empty.</p>
         ) : (
           <>
-            <ul className="flex flex-col gap-2 flex-1 overflow-y-auto">
+            <ul className="flex flex-col gap-2 flex-1 min-h-0 overflow-y-auto">
               {items.map((item) => (
                 <li key={item.priceId}>
                   <CartDrawerItem {...item} />
@@ -83,7 +83,7 @@ export function CartDrawer() {
               ))}
             </ul>
             <div className="mt-4 flex justify-between items-center">
-              <span className="font-bold">
+              <span className="text-xl font-medium">
                 Total: £{(total / 100).toFixed(2)}
               </span>
               <button
