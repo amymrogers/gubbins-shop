@@ -12,6 +12,16 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "files.stripe.com",
       },
+      // local testing db
+      {
+        protocol: "https",
+        hostname: "zworwkgpfjlloeauksbe.supabase.co",
+      },
+      // production db
+      {
+        protocol: "https",
+        hostname: "ncoqofuwgbmxxllwnhag.supabase.co",
+      },
     ],
   },
 };

@@ -7,10 +7,16 @@ import Image from "next/image";
 export function CartDrawerItem(item: CartItem) {
   const { addItem, removeItem } = useCart();
 
+  const total = item.price * item.quantity
+  const pounds = Math.floor((total ?? 0) / 100);
+  const pence = ((total ?? 0) % 100)
+    .toString()
+    .padStart(2, "0");
+
   return (
-    <div className="flex justify-start items-center gap-4 rounded-xl p-4 border border-border">
+    <div className="flex justify-start items-center gap-4 rounded-xl p-3 border border-border">
       {/* image */}
-      <div className="overflow-hidden rounded-xl w-24 h-24 shrink-0">
+      <div className="overflow-hidden rounded-lg w-24 h-24 shrink-0">
         <Image
           src={item.image}
           className="w-full h-full object-cover"
@@ -22,8 +28,11 @@ export function CartDrawerItem(item: CartItem) {
       </div>
       {/* details */}
       <div className="flex-1">
-        <p className="text-lg">{item.name}</p>
-        <p className="font-bold text-xl tracking-tight">{`£${((item.price * item.quantity) / 100).toFixed(2)}`}</p>
+        <p className="text-sm text-fg-muted">{item.name}</p>
+        <p className="font-medium text-fg">
+          £{pounds}
+          <span className="text-sm">.{pence}</span>
+        </p>
       </div>
       {/* actions */}
       <div className="h-full flex flex-col items-center justify-between">

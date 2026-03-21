@@ -12,13 +12,18 @@
     --step-5: clamp(2.4883rem, 2.1597rem + 1.6433vw, 3.4332rem);
 
     /* primary */
-    --color-primary-value:oklch(0.3765 0.0439 156.71);
+    --color-primary-value:oklch(0.82 0.07 124);
     --color-primary-light-value: oklch(
-        from var(--color-primary-value) 0.9 calc(c * 0.95) h
+        from var(--color-primary-value) 0.95 calc(c * 0.1) h
     );
     --color-primary-dark-value: oklch(
         from var(--color-primary-value) 0.4 calc(c * 1.05) h
     );
+
+    /* accents */
+    --color-paper-value: oklch(0.75 0.06 70);
+    --color-paper-light-value: oklch(0.99 0.02 55);
+    --color-paper-dark-value: oklch(0.4 0.08 75);
 
     /* bg */
     --color-bg-value: oklch(
@@ -29,6 +34,9 @@
             clamp(0, calc(c * 0.5), 0.1) h / 40%
     );
     --color-surface-raised-value: white;
+    --color-bg-primary-value: oklch(
+        from var(--color-primary-value) 0.66 0.04 calc(h)
+    );
 
     /* fg */
     --color-fg-value: oklch(
@@ -53,8 +61,8 @@
 
     /* primary CTA */
     --color-cta-primary-value: oklch(
-        from var(--color-primary-value) clamp(0.25, calc(l * 0.85), 0.5)
-            clamp(0, calc(c * 0.5), 0.175) h
+        from var(--color-primary-value) clamp(0.1, calc(l * 0.85), 0.5)
+            clamp(0, calc(c + 0), 0.175) h
     );
     --color-on-cta-primary-value: white;
     --color-cta-primary-hover-value: oklch(
@@ -109,100 +117,27 @@
     );
     --color-input-border-active-value: var(--color-primary-value);
 
+    /* tabs */
+    --color-cta-tab-value: oklch(
+        from var(--color-primary-value) calc(l + 0.3) calc(c * 0.3) calc(h - 10)
+    );
+    --color-on-cta-tab-value: oklch(
+        from var(--color-primary-value) calc(l - 0.1) calc(c * 0.5) calc(h + 10)
+    );
+    --color-cta-tab-hover-value: oklch(
+        from var(--color-cta-tab-value) calc(l - 0.02) calc(c * 1.2) calc(h)
+    );
+    --color-cta-tab-active-value: oklch(
+        from var(--color-primary-value) calc(l - 0.2) calc(c * 0.7) calc(h + 10)
+    );
+    --color-on-cta-tab-active-value: white;
+
+    /* decor */
+    --color-label-value: oklch(
+        from var(--color-primary-value) calc(l - 0.32) calc(c * 1.5) calc(h + 185)
+    );
+    --color-on-label-value: white;
+
     /* patterns */
     --pattern-grid: url("data:image/svg+xml,<svg id='patternId' width='40' height='40' xmlns='http://www.w3.org/2000/svg'><defs><pattern id='a' patternUnits='userSpaceOnUse' width='40' height='40' patternTransform='scale(1) rotate(0)'><rect x='0' y='0' width='100%' height='100%' fill='transparent'/><path d='M3.25 10h13.5M10 3.25v13.5' transform='translate(5,0)' stroke-linejoin='round' stroke-linecap='round' stroke-width='1' stroke='%23f5c4a82e' fill='none'/></pattern></defs><rect width='40' height='40' transform='translate(0,0)' fill='url(%23a)'/></svg>");
-}
-
-.dark {
-    /* primary - adjust if you want a different hue in dark mode */
-    --color-primary-value: oklch(0.8 0.06 246);
-    --color-primary-light-value: oklch(
-        from var(--color-primary-value) 0.85 calc(c * 0.8) h
-    );
-    --color-primary-dark-value: oklch(
-        from var(--color-primary-value) 0.5 calc(c * 1.1) h
-    );
-
-    /* bg */
-    --color-bg-value: oklch(
-        from var(--color-primary-value) 0.13 clamp(0, calc(c * 0.03), 0.015) h
-    );
-    --color-surface-value: oklch(
-        from var(--color-primary-value) 0.18 clamp(0, calc(c * 0.04), 0.02) h /
-            50%
-    );
-    --color-surface-raised-value: oklch(
-        from var(--color-primary-value) 0.22 clamp(0, calc(c * 0.05), 0.025) h
-    );
-
-    /* fg */
-    --color-fg-value: oklch(
-        from var(--color-primary-value) 0.9 clamp(0, calc(c * 0.3), 0.05) h
-    );
-    --color-fg-primary-value: oklch(from var(--color-primary-value) l c h);
-    --color-fg-muted-value: oklch(
-        from var(--color-fg-value) l calc(c * 1.2) h / 60%
-    );
-    --color-on-surface-value: var(--color-fg-value);
-
-    /* borders & shadows */
-    --color-border-value: oklch(
-        from var(--color-primary-value) 0.4 calc(c * 0.3) h / 15%
-    );
-    --color-shadow-value: oklch(0 0 0 / 25%);
-
-    /* primary CTA */
-    --color-cta-primary-value: oklch(
-        from var(--color-primary-value) 0.6 calc(c * 1.1) h
-    );
-    --color-on-cta-primary-value: oklch(0.15 0 0);
-    --color-cta-primary-hover-value: oklch(
-        from var(--color-cta-primary-value) calc(l + 0.08) c h
-    );
-    --color-cta-primary-muted-value: oklch(
-        from var(--color-cta-primary-value) 0.25 calc(c * 0.5) h
-    );
-
-    /* secondary CTA */
-    --color-cta-secondary-value: oklch(
-        from var(--color-primary-value) 0.25 clamp(0, calc(c * 0.2), 0.03) h
-    );
-    --color-on-cta-secondary-value: oklch(
-        from var(--color-primary-value) 0.85 calc(c * 0.6) h
-    );
-    --color-cta-secondary-hover-value: oklch(
-        from var(--color-cta-secondary-value) calc(l + 0.05) calc(c * 1.5) h
-    );
-
-    /* text link */
-    --color-link-primary-value: oklch(
-        from var(--color-primary-value) 0.75 calc(c * 1.2) calc(h + 10)
-    );
-
-    --color-link-primary-decoration-value: oklch(
-        from var(--color-link-primary-value) calc(l - 0.2) calc(c * 0.5)
-            calc(h + 10)
-    );
-
-    --color-link-primary-hover-value: oklch(
-        from var(--color-link-primary-value) calc(l + 0.08) calc(c * 1.1) h
-    );
-
-    --color-link-primary-decoration-hover-value: oklch(
-        from var(--color-link-primary-hover-value) calc(l - 0.15) calc(c * 0.6)
-            h
-    );
-
-    /* inputs */
-    --color-input-bg-value: var(--color-surface-value);
-    --color-input-border-value: oklch(
-        from var(--color-primary-value) 0.45 calc(c * 0.3) h / 30%
-    );
-    --color-input-border-focus-value: oklch(
-        from var(--color-primary-value) 0.65 calc(c * 0.9) h
-    );
-    --color-input-border-active-value: var(--color-primary-value);
-
-    /* patterns */
-    --pattern-grid: url("data:image/svg+xml,<svg id='patternId' width='40' height='40' xmlns='http://www.w3.org/2000/svg'><defs><pattern id='a' patternUnits='userSpaceOnUse' width='40' height='40' patternTransform='scale(1) rotate(0)'><rect x='0' y='0' width='100%' height='100%' fill='transparent'/><path d='M3.25 10h13.5M10 3.25v13.5' transform='translate(5,0)' stroke-linejoin='round' stroke-linecap='round' stroke-width='1' stroke='%23bcbdf512' fill='none'/></pattern></defs><rect width='40' height='40' transform='translate(0,0)' fill='url(%23a)'/></svg>");
 }

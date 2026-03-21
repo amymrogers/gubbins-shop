@@ -1,11 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import { useCart } from "../Cart/CartProvider";
 import type { ProductWithPrice } from ".";
 import { twMerge } from "tailwind-merge";
+import { ProductDetailsImages } from "./ProductDetailsImages";
 
-export function ProductDetails({ product }: { product: ProductWithPrice }) {
+export function ProductDetails({ product, images}: { product: ProductWithPrice, images: string[] }) {
   const { items, addItem, openCart } = useCart();
   const priceId = product.default_price.id;
   const quantity = items.find((i) => i.priceId === priceId)?.quantity ?? 0;
@@ -20,32 +20,25 @@ export function ProductDetails({ product }: { product: ProductWithPrice }) {
     .toString()
     .padStart(2, "0");
 
+  console.log("images: ", images)
+
   return (
-    <div className="flex gap-8">
+    <div className="flex gap-12">
       {/* image */}
-      <div className="relative flex-1">
-        <div className="overflow-hidden rounded-xl aspect-square bg-surface">
-          <Image
-            src={product.images[0]}
-            className={twMerge(
-              "w-full h-full object-cover",
-              isOutOfStock && "saturate-40 opacity-30",
-            )}
-            loading="eager"
-            alt={product.name}
-            width={800}
-            height={600}
-          />
-        </div>
-        {isOutOfStock && (
-          <div className="bg-primary-dark text-primary-light absolute top-4 -right-3 px-2 py-1 rounded text-xs tracking-widest font-mono uppercase font-medium">
-            Sold out!
-          </div>
-        )}
-      </div>
+      <ProductDetailsImages
+        mainImage={product.images[0]}
+        images={images}
+        name={product.name}
+        isOutOfStock={isOutOfStock}
+      />
 
       {/* content */}
       <div className="flex-1 flex flex-col">
+        <p className="text-3xl font-medium">
+          £{pounds}
+          <span className="text-xl">.{pence}</span>
+        </p>
+
         <h1 className="text-3xl tracking-tight font-bold font-serif text-fg">
           {product.name}
         </h1>
@@ -53,10 +46,7 @@ export function ProductDetails({ product }: { product: ProductWithPrice }) {
           {tags.join(" · ")}
         </span>
 
-        <p className="text-xl font-medium mt-4">
-          £{pounds}
-          <span className="text-sm">.{pence}</span>
-        </p>
+
 
         {product.description && (
           <p className="mt-4 text-fg-muted leading-relaxed">
