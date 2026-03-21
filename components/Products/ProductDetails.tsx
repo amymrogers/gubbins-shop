@@ -5,11 +5,18 @@ import type { ProductWithPrice } from ".";
 import { twMerge } from "tailwind-merge";
 import { ProductDetailsImages } from "./ProductDetailsImages";
 
-export function ProductDetails({ product, images}: { product: ProductWithPrice, images: string[] }) {
+export function ProductDetails({
+  product,
+  images,
+  stock,
+}: {
+  product: ProductWithPrice;
+  images: string[];
+  stock: number;
+}) {
   const { items, addItem, openCart } = useCart();
   const priceId = product.default_price.id;
   const quantity = items.find((i) => i.priceId === priceId)?.quantity ?? 0;
-  const stock = parseInt(product.metadata.stock ?? "0", 10);
   const tags = product.metadata.tags ? JSON.parse(product.metadata.tags) : [];
 
   const isOutOfStock = stock === 0;
@@ -21,7 +28,7 @@ export function ProductDetails({ product, images}: { product: ProductWithPrice, 
     .padStart(2, "0");
 
   return (
-    <div className="flex gap-12">
+    <div className="flex flex-col md:flex-row gap-12">
       {/* image */}
       <ProductDetailsImages
         mainImage={product.images[0]}
@@ -44,8 +51,6 @@ export function ProductDetails({ product, images}: { product: ProductWithPrice, 
           {tags.join(" · ")}
         </span>
 
-
-
         {product.description && (
           <p className="mt-4 text-fg-muted leading-relaxed">
             {product.description}
@@ -55,9 +60,9 @@ export function ProductDetails({ product, images}: { product: ProductWithPrice, 
         {!isOutOfStock && (
           <button
             className={twMerge(
-              "rounded-lg px-5 py-2 mt-6 w-fit",
+              "rounded-button px-5 py-2 mt-6 w-fit",
               maxReached
-                ? "bg-cta-secondary"
+                ? "cursor-not-allowed bg-cta-disabled text-on-cta-disabled"
                 : "cursor-pointer text-on-cta-primary bg-cta-primary hover:bg-cta-primary-hover transition-all duration-200 ease-in-out",
             )}
             onClick={() => {
@@ -66,7 +71,7 @@ export function ProductDetails({ product, images}: { product: ProductWithPrice, 
                 product.name,
                 product.images[0],
                 product.default_price.unit_amount ?? 0,
-                stock
+                stock,
               );
               openCart();
             }}

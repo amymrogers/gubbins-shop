@@ -20,17 +20,17 @@ export function ProductDetailsImages({
 
   return (
     <div className="relative flex-1">
-      <div className="flex gap-5">
+      <div className="flex flex-col md:flex-row gap-5">
         {/* thumbnails */}
         {allImages.length > 1 && (
-          <div className="flex flex-col gap-3">
+          <div className="flex md:flex-col gap-3 m-auto md:m-0">
             {allImages.map((image, i) => (
               <button
                 key={i}
                 onClick={() => setActiveIndex(i)}
                 className={twMerge(
-                  "overflow-hidden rounded-lg aspect-square w-24 bg-surface cursor-pointer border-2 border-transparent transition-all duration-200",
-                  activeIndex === i && "border-primary",
+                  "overflow-hidden rounded-lg aspect-square w-16 md:w-24 bg-surface cursor-pointer ring-3 ring-transparent transition-all duration-200",
+                  activeIndex === i && "ring-primary-light",
                 )}
               >
                 <Image
@@ -47,7 +47,7 @@ export function ProductDetailsImages({
         )}
 
         {/* main image */}
-        <div className="overflow-hidden rounded-2xl aspect-square md:aspect-7/6 bg-surface flex-1">
+        <div className="order-first md:order-last overflow-hidden rounded-2xl aspect-video md:aspect-9/6 bg-surface flex-1">
           <Image
             src={allImages[activeIndex]}
             className={twMerge(

@@ -62,6 +62,10 @@
     --color-on-cta-secondary: var(--color-on-cta-secondary-value);
     --color-cta-secondary-hover: var(--color-cta-secondary-hover-value);
 
+    /* disabled CTA */
+    --color-cta-disabled: var(--color-cta-disabled-value);
+    --color-on-cta-disabled: var(--color-on-cta-disabled-value);
+
     /* text links */
     --color-link-primary: var(--color-link-primary-value);
     --color-link-primary-decoration: var(--color-link-primary-decoration-value);

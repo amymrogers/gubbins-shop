@@ -3,10 +3,11 @@ import { useState } from "react"
 import { ProductWithPrice } from "."
 import { ProductCard } from "./ProductCard"
 import { twMerge } from "tailwind-merge"
+import { StockRecord } from "@/lib/supabase"
 
 const CATEGORIES = ["everything", "earrings", "test", "banana"]
 
-export function ProductTable({ products }: { products: ProductWithPrice[] }) {
+export function ProductTable({ products, stockMap }: { products: ProductWithPrice[], stockMap: StockRecord }) {
   const [activeCategory, setActiveCategory] = useState("everything")
 
   const filtered = activeCategory === "everything"
@@ -44,6 +45,7 @@ export function ProductTable({ products }: { products: ProductWithPrice[] }) {
             <ProductCard
               key={product.id}
               product={product}
+              stock={stockMap[product.id]}
             />
           ))}
         </div>

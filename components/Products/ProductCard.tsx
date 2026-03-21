@@ -6,12 +6,10 @@ import Link from "next/link";
 import type { ProductWithPrice } from ".";
 import { twMerge } from "tailwind-merge";
 
-export function ProductCard({ product }: { product: ProductWithPrice }) {
+export function ProductCard({ product, stock }: { product: ProductWithPrice, stock: number }) {
   const { items, addItem, openCart } = useCart();
   const priceId = product.default_price.id;
   const quantity = items.find((i) => i.priceId === priceId)?.quantity ?? 0;
-  const stock = parseInt(product.metadata.stock ?? "0", 10);
-  const tags = product.metadata.tags ? JSON.parse(product.metadata.tags) : [];
 
   const isOutOfStock = stock === 0;
   const maxReached = isOutOfStock || quantity >= stock;
