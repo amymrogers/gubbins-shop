@@ -2,7 +2,7 @@
 @import "./tokens.css";
 
 @import "@fontsource-variable/alegreya";
-@import '@fontsource-variable/alan-sans';
+@import "@fontsource-variable/alan-sans";
 @import "@fontsource-variable/red-hat-mono";
 
 @theme {
@@ -192,3 +192,18 @@
 }
 
 /*playground*/
+.batik {
+  position: relative;
+}
+
+.batik::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-white);
+  mask-image: url('/batik.svg');
+  mask-size: 160px 160px;
+  mask-repeat: repeat;
+  pointer-events: none;
+  z-index: -1;
+}
