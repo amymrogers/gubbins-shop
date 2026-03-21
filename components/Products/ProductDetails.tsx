@@ -39,12 +39,12 @@ export function ProductDetails({
 
       {/* content */}
       <div className="flex-1 flex flex-col">
-        <p className="text-3xl font-medium">
+        <p className="text-2xl text-fg-muted">
           £{pounds}
-          <span className="text-xl">.{pence}</span>
+          <span className="text-lg">.{pence}</span>
         </p>
 
-        <h1 className="text-3xl tracking-tight font-bold font-serif text-fg">
+        <h1 className="text-3xl text-fg">
           {product.name}
         </h1>
         <span className="text-sm font-mono text-fg-muted mt-1">

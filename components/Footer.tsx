@@ -9,9 +9,7 @@ export function Footer() {
 
   return (
     <footer className="flex gap-3 justify-end items-center  p-8 pt-0">
-      <Link className={footerLinkStyle} href="/">Shop</Link>
-      <Link className={footerLinkStyle} href="/policy">Policy</Link>
-      <Link className={footerLinkStyle} href="https://amyrogers.design">More about Amy</Link>
+      <p className="text-fg-muted text-sm">Created by <Link target="_blank" className={footerLinkStyle} href="https://amyrogers.design">Amy Rogers</Link></p>
     </footer>
   )
 }

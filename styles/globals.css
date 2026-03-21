@@ -23,7 +23,7 @@
     --color-gb-light: #fdf0e2;
     --color-gb-neutral: #807871;
     --color-gb-dark: #4b3832;
-    --color-gb-vdark: #3c2f2f;
+    --color-border-dark: #3c2f2f;
 
     /* colors */
     --color-primary: var(--color-primary-value);
@@ -40,6 +40,7 @@
     --color-bg-primary: var(--color-bg-primary-value);
     --color-surface: var(--color-surface-value);
     --color-surface-raised: var(--color-surface-raised-value);
+    --color-bg-modal: var(--color-bg-modal-value);
 
     /* fg */
     --color-fg: var(--color-fg-value);
@@ -49,6 +50,7 @@
 
     /* borders & shadows */
     --color-border: var(--color-border-value);
+    --color-border-dark: var(--color-border-dark-value);
     --color-shadow: var(--color-shadow-value);
 
     /* primary CTA */
