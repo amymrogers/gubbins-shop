@@ -2,8 +2,7 @@ import Stripe from "stripe";
 import { NextRequest, NextResponse } from "next/server";
 import { recordOrder } from "@/lib/orders";
 import { updateStock } from "@/lib/inventory";
-import { sendConfirmationEmail } from "@/lib/email";
-import { sendOrderNotification } from "@/lib/emails";
+import { sendConfirmationEmail, sendOrderNotification } from "@/lib/emails";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
