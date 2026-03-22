@@ -12,7 +12,7 @@
     --step-5: clamp(2.4883rem, 2.1597rem + 1.6433vw, 3.4332rem);
 
     /* primary */
-    --color-primary-value: oklch(0.82 0.07 124);
+    --color-primary-value: oklch(0.7514 0.0572 132.82);
     --color-primary-light-value: oklch(
         from var(--color-primary-value) 0.95 calc(c * 0.1) h
     );
@@ -20,9 +20,18 @@
         from var(--color-primary-value) 0.4 calc(c * 1.05) h
     );
 
+    /* secondary */
+    --color-secondary-value: oklch(0.72 0.12 272);
+    --color-secondary-light-value: oklch(
+        from var(--color-secondary-value) 0.92 0.1 calc(h + 5)
+    );
+    --color-secondary-dark-value: oklch(
+        from var(--color-secondary-value) 0.47 0.125 calc(h - 5)
+    );
+
     /* accents */
     --color-paper-value: oklch(0.75 0.06 70);
-    --color-paper-light-value: oklch(0.99 0.02 55);
+    --color-paper-light-value: oklch(0.96 0.022 55);
     --color-paper-dark-value: oklch(0.4 0.08 75);
 
     /* bg */
@@ -60,7 +69,7 @@
             clamp(0, calc(c * 0.8), 0.15) calc(h + 5) / 5%
     );
     --color-border-dark-value: oklch(
-        from var(--color-primary-value) 0.5 calc(c * 0.4) h
+        from var(--color-primary-value) 0.2 calc(c * 0.4) h
     );
 
     /* primary CTA */
@@ -79,12 +88,12 @@
 
     /* secondary CTA */
     --color-cta-secondary-value: oklch(
-        from var(--color-primary-value)
+        from var(--color-secondary-value)
             clamp(0.9, calc(l + (1 - l) * 0.7), 0.94)
             clamp(0, calc(c * 0.25), 0.04) calc(h - 6)
     );
     --color-on-cta-secondary-value: oklch(
-        from var(--color-primary-value) clamp(0.25, calc(l * 0.5), 0.4)
+        from var(--color-secondary-value) clamp(0.25, calc(l * 0.5), 0.4)
             clamp(0, calc(c * 0.9), 0.14) calc(h - 6)
     );
     --color-cta-secondary-hover-value: oklch(

@@ -4,6 +4,7 @@ import { twMerge } from "tailwind-merge";
 import { useCart } from "./CartProvider";
 import Image from "next/image";
 import { CartItem } from "@/lib/cartstore";
+import { useState } from "react";
 
 export function CartDrawerItem(item: CartItem) {
   const { addItem, removeItem } = useCart();
@@ -15,7 +16,7 @@ export function CartDrawerItem(item: CartItem) {
   const maxReached = item.quantity >= item.stock;
 
   return (
-    <div className="flex justify-start items-center gap-4 rounded-xl p-3 border border-border shadow-md">
+    <div className="flex justify-start items-center gap-4 rounded-xl p-3 border border-border">
       {/* image */}
       <div className="overflow-hidden rounded-lg w-24 h-24 shrink-0">
         <Image
@@ -63,6 +64,7 @@ export function CartDrawerItem(item: CartItem) {
 
 export function CartDrawer() {
   const { items, isOpen, toggleCart, checkout } = useCart();
+  const [isLoading, setIsLoading] = useState(false);
   const total = items.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0,
@@ -121,10 +123,13 @@ export function CartDrawer() {
                 next screen.
               </p>
               <button
-                className="mt-4 px-6 py-4 bg-cta-primary text-on-cta-primary rounded-button hover:bg-cta-primary-hover"
-                onClick={checkout}
+                className="cursor-pointer mt-4 px-6 py-4 bg-cta-primary text-on-cta-primary rounded-button hover:bg-cta-primary-hover"
+                onClick={() => {
+                  setIsLoading(true);
+                  checkout();
+                }}
               >
-                Checkout
+                  {isLoading ? "Loading.." : "Checkout"}
               </button>
             </div>
           </>

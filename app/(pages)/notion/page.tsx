@@ -23,7 +23,7 @@ export default async function Page() {
           >
             {/* image and quick-add button */}
             <div className="relative w-full">
-              <div className="overflow-hidden aspect-8/6 bg-surface rounded-lg border border-border-dark">
+              <div className="overflow-hidden aspect-8/6 bg-surface rounded-lg border-2 border-border-dark">
                 <Image
                   src={product.thumbnailUrl}
                   className={twMerge(

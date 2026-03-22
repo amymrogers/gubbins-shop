@@ -5,7 +5,7 @@ export default async function Page() {
   return (
     <div className="w-full flex flex-col md:grid md:grid-cols-3 gap-12 pb-16">
       {/* image */}
-      <div className="overflow-hidden aspect-5/6 bg-surface rounded-lg border border-border-dark">
+      <div className="overflow-hidden aspect-5/6 bg-surface rounded-lg border-2 border-border-dark">
         <Image
           className={twMerge(
             "w-full h-full object-cover transition-all duration-300 ease-out group-hover:scale-105 group-hover:brightness-110",

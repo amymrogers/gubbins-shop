@@ -26,13 +26,12 @@ export function ProductCard({ product, stock }: { product: ProductWithPrice, sto
     >
       {/* image and quick-add button */}
       <div className="relative w-full">
-        <div className={twMerge("overflow-hidden aspect-8/6 bg-surface rounded-lg border",
-          isOutOfStock ? "border-border-dark/60" : "border-border-dark")}>
+        <div className={twMerge("overflow-hidden aspect-8/6 bg-paper-light rounded-2xl")}>
           <Image
             src={product.images[0]}
             className={twMerge(
               "w-full h-full object-cover transition-all duration-300 ease-out group-hover:scale-105 group-hover:brightness-110",
-              isOutOfStock && "saturate-40 opacity-30",
+              isOutOfStock && "mix-blend-luminosity opacity-50",
             )}
             loading="eager"
             alt={product.name}
@@ -41,7 +40,7 @@ export function ProductCard({ product, stock }: { product: ProductWithPrice, sto
           />
         </div>
         {isOutOfStock ? (
-          <div className="bg-label text-on-label absolute top-4 -right-3 px-2 py-1 rounded text-xs tracking-widest font-mono uppercase font-medium">
+          <div className="bg-secondary font-bold text-white absolute top-4 -right-2 pl-3 pr-2 py-1 rounded text-xs tracking-widest font-mono uppercase">
             Sold out!
           </div>
         ) : (
