@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import Stripe from "stripe";
 import { supabase } from "@/lib/supabase";
+import { sendConfirmationEmail } from "@/lib/email";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
@@ -57,6 +58,12 @@ export default async function SuccessPage({ searchParams }: { searchParams: Prom
       }
     }
   }
+
+  const session = await stripe.checkout.sessions.retrieve(session_id);
+  const lineItems = await stripe.checkout.sessions.listLineItems(session_id, {
+    expand: ["data.price.product"],
+  });
+  await sendConfirmationEmail(session, lineItems.data);
 
   return (
     <main>
