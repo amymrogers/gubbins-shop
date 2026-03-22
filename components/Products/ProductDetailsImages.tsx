@@ -64,7 +64,7 @@ export function ProductDetailsImages({
 
       {isOutOfStock && (
         <div className="bg-secondary font-bold text-white absolute top-4 -right-2 pl-3 pr-2 py-1 rounded text-xs tracking-widest font-mono uppercase">
-          Sold out!
+          Sold out
         </div>
       )}
     </div>
