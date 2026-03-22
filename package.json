@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "email": "email dev -p 3001"
   },
   "dependencies": {
     "@fontsource-variable/alan-sans": "^5.2.2",
@@ -14,20 +15,24 @@
     "@fontsource-variable/parastoo": "^5.2.3",
     "@fontsource-variable/red-hat-mono": "^5.2.8",
     "@fontsource/alegreya-sans": "^5.2.8",
+    "@react-email/components": "1.0.10",
     "@supabase/supabase-js": "^2.99.3",
     "next": "16.2.0",
     "react": "19.2.4",
     "react-dom": "19.2.4",
+    "resend": "^6.9.4",
     "stripe": "^20.4.1",
     "tailwind-merge": "^3.5.0"
   },
   "devDependencies": {
+    "@react-email/preview-server": "5.2.10",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.0",
+    "react-email": "5.2.10",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

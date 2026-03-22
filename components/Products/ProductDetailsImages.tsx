@@ -22,12 +22,12 @@ export function ProductDetailsImages({
     <div className="relative flex-1">
       <div className="flex flex-col gap-5">
         {/* main image */}
-        <div className="overflow-hidden rounded-2xl aspect-video md:aspect-8/6 bg-surface flex-1 outline outline-border-dark">
+        <div className={twMerge("overflow-hidden aspect-8/6 bg-paper-light rounded-2xl")}>
           <Image
             src={allImages[activeIndex]}
             className={twMerge(
               "w-full h-full object-cover",
-              isOutOfStock && "saturate-40 opacity-30",
+              isOutOfStock && "mix-blend-luminosity opacity-50",
             )}
             loading="eager"
             alt={name}
@@ -44,7 +44,7 @@ export function ProductDetailsImages({
                 key={i}
                 onClick={() => setActiveIndex(i)}
                 className={twMerge(
-                  "overflow-hidden rounded-lg aspect-square w-16 md:w-24 bg-surface cursor-pointer ring-3 ring-transparent transition-all duration-200 outline outline-border-dark",
+                  "overflow-hidden rounded-lg aspect-square w-16 md:w-24 bg-surface cursor-pointer ring-3 ring-transparent transition-all duration-200",
                   activeIndex === i && "ring-primary",
                 )}
               >
@@ -63,8 +63,8 @@ export function ProductDetailsImages({
       </div>
 
       {isOutOfStock && (
-        <div className="bg-label text-on-label absolute top-4 -right-3 px-2 py-1 rounded text-xs tracking-widest font-mono uppercase font-medium">
-          Sold out!
+        <div className="bg-secondary font-bold text-white absolute top-4 -right-2 pl-3 pr-2 py-1 rounded text-xs tracking-widest font-mono uppercase">
+          Sold out
         </div>
       )}
     </div>

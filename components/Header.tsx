@@ -43,7 +43,7 @@ export function Header() {
 
         <button
           onClick={toggleCart}
-          className="relative rounded-full w-12 h-12 transition-all duration-200 ease-in-out cursor-pointer text-fg hover:bg-cta-secondary"
+          className="relative rounded-full bg-white/30 w-10 h-10 transition-all duration-200 ease-in-out cursor-pointer text-fg hover:bg-white"
         >
           <Image
             className="m-auto"
@@ -54,7 +54,7 @@ export function Header() {
             height={20}
           />
           {itemCount > 0 && (
-            <div className="absolute -top-1 -right-1 rounded-full w-5 h-5 flex bg-cta-primary text-on-cta-primary">
+            <div className="absolute -top-2 -right-2 rounded-full w-5 h-5 flex bg-on-cta-secondary text-cta-secondary">
               <span className="m-auto text-xs">{itemCount}</span>
             </div>
           )}

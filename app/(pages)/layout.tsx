@@ -17,7 +17,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`h-full antialiased`}>
-      <body className="min-h-full flex flex-col batik">
+      <body className="min-h-full flex flex-col">
         <CartProvider>
           <div className="max-w-7xl mx-auto w-full flex-1 flex flex-col">
             <Header />

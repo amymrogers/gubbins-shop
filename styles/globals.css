@@ -30,6 +30,10 @@
     --color-primary-light: var(--color-primary-light-value);
     --color-primary-dark: var(--color-primary-dark-value);
 
+    --color-secondary: var(--color-secondary-value);
+    --color-secondary-light: var(--color-secondary-light-value);
+    --color-secondary-dark: var(--color-secondary-dark-value);
+
     /* paper */
     --color-paper: var(--color-paper-value);
     --color-paper-light: var(--color-paper-light-value);
